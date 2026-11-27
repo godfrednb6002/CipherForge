@@ -66,7 +66,7 @@ export default function AuthScreen({ onAuthSuccess }) {
     "Cipher#Vault99",
     "V3ry$ecureP@ss",
     "Minimum 8+ chars...",
-  ], 85, 45, 1500);
+  ]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -209,7 +209,7 @@ export default function AuthScreen({ onAuthSuccess }) {
               <input
                 type={showPassword ? "text" : "password"}
                 className="modern-text-input"
-                placeholder={passwordPlaceholder ? `${passwordPlaceholder}|` : "••••••••••••"}
+                placeholder={passwordPlaceholder || "••••••••••••"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
