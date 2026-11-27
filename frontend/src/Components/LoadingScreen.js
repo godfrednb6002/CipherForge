@@ -47,7 +47,7 @@ export default function LoadingScreen({ onFinish }) {
           <div className="spinning-ring"></div>
           <div className="inner-shield">
             <img
-              src="/CipherForgeLogoWhiteOutline.png"
+              src="/CipherForgeLogoWhiteOutlineCrop.png"
               alt="CipherForge"
               className="loader-logo-img"
             />

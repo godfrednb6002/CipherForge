@@ -97,7 +97,7 @@ function App() {
       <header className="top-navigation-bar">
         <div className="brand-pill" onClick={() => setActiveTab("generator")}>
           <img
-            src="/CipherForgeLogoWhiteOutline.png"
+            src="/CipherForgeLogoWhiteOutlineCrop.png"
             alt="CipherForge Logo"
             className="brand-logo-img"
           />

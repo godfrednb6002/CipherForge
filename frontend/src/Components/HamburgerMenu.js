@@ -113,7 +113,7 @@ export default function HamburgerMenu({
         <div className="drawer-header">
           <div className="drawer-brand">
             <img
-              src="/CipherForgeLogoWhiteOutline.png"
+              src="/CipherForgeLogoWhiteOutlineCrop.png"
               alt="CipherForge"
               className="drawer-logo-img"
             />
