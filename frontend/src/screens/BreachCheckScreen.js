@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import GenButn from "../Components/GenButn";
 import { LockIcon, ShieldCheckIcon, AlertTriangleIcon } from "../Components/Icons";
+import { API_BASE_URL } from "../config";
 
 export default function BreachCheckScreen() {
   const [password, setPassword] = useState("");
@@ -17,7 +18,7 @@ export default function BreachCheckScreen() {
     setResult(null);
 
     try {
-      const response = await fetch("http://localhost:8000/api/breach-check", {
+      const response = await fetch(`${API_BASE_URL}/api/breach-check`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password }),

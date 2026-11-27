@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "../App.css";
 import { LockIcon, ShieldCheckIcon, EyeIcon, EyeOffIcon } from "../Components/Icons";
+import { API_BASE_URL } from "../config";
 
 // Hook to type out and delete dynamic placeholders
 function useTypewriter(words, typingSpeed = 80, deletingSpeed = 40, pause = 1400) {
@@ -93,7 +94,7 @@ export default function AuthScreen({ onAuthSuccess }) {
     const payload = mode === "signup" ? { name, email, password } : { email, password };
 
     try {
-      const response = await fetch(`http://localhost:8000${endpoint}`, {
+      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

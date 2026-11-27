@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import PasswordBox from "../Components/PasswordBox";
 import GenButn from "../Components/GenButn";
 import { ZapIcon } from "../Components/Icons";
+import { API_BASE_URL } from "../config";
 
 export default function PassphraseScreen() {
   const [passphrase, setPassphrase] = useState("");
@@ -30,7 +31,7 @@ export default function PassphraseScreen() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("http://localhost:8000/api/passphrase", {
+      const response = await fetch(`${API_BASE_URL}/api/passphrase`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

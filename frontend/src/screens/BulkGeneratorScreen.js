@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import GenButn from "../Components/GenButn";
+import { API_BASE_URL } from "../config";
 
 export default function BulkGeneratorScreen() {
   const [count, setCount] = useState(10);
@@ -19,7 +20,7 @@ export default function BulkGeneratorScreen() {
     setError("");
 
     try {
-      const response = await fetch("http://localhost:8000/api/bulk-generate", {
+      const response = await fetch(`${API_BASE_URL}/api/bulk-generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import StrengthTestBox from "../Components/StrengthTestBox";
 import { ShieldIcon } from "../Components/Icons";
+import { API_BASE_URL } from "../config";
 
 export default function StrengthLabScreen() {
   const [inputPassword, setInputPassword] = useState("");
@@ -15,7 +16,7 @@ export default function StrengthLabScreen() {
     }
 
     try {
-      const response = await fetch("http://localhost:8000/api/strength", {
+      const response = await fetch(`${API_BASE_URL}/api/strength`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password: pwd }),

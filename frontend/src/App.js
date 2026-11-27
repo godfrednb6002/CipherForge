@@ -95,8 +95,8 @@ function AppContent() {
             </div>
           )}
 
-          {/* Show Theme Toggle icon on Auth screen; show Hamburger Menu on all other screens */}
-          {activeTab === "auth" ? (
+          {/* Show Hamburger Menu when user is logged in or on any tool screen; show Theme icon on logged-out Auth screen */}
+          {activeTab === "auth" && !user ? (
             <button
               type="button"
               className="theme-mode-toggle-btn"
