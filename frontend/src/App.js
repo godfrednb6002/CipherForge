@@ -12,7 +12,7 @@ import BulkGeneratorScreen from "./screens/BulkGeneratorScreen";
 import AuthScreen from "./screens/AuthScreen";
 
 function App() {
-  const [activeTab, setActiveTab] = useState("generator");
+  const [activeTab, setActiveTab] = useState("auth");
   const [menuOpen, setMenuOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
