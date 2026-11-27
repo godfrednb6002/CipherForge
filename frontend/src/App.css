@@ -1186,6 +1186,113 @@
   opacity: 0;
 }
 
+/* =========================================================
+   COLLAPSIBLE ACCORDION CONTROLS
+   ========================================================= */
+
+.collapsible-section {
+  margin-bottom: 1.6rem;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.collapsible-section:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.accordion-trigger:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.accordion-trigger.expanded {
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(16, 185, 129, 0.04);
+}
+
+.accordion-title-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.accordion-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.accordion-summary {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--primary);
+  letter-spacing: 0.02em;
+}
+
+.accordion-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.accordion-action-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.accordion-chevron {
+  width: 16px;
+  height: 16px;
+  stroke: var(--text-muted);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-trigger.expanded .accordion-chevron {
+  transform: rotate(180deg);
+  stroke: var(--primary);
+}
+
+.accordion-trigger.expanded .accordion-action-text {
+  color: var(--primary);
+}
+
+.accordion-content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.accordion-content.open {
+  max-height: 300px;
+  opacity: 1;
+}
+
+.accordion-inner {
+  padding: 1.25rem 1.25rem 0.5rem 1.25rem;
+}
+
+.accordion-inner .modern-toggles-grid {
+  margin-bottom: 0;
+}
+
 /* Strength Component */
 .strength-card {
   background: rgba(0, 0, 0, 0.25);

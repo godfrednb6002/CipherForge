@@ -9,6 +9,7 @@ export default function Slider({ onGenerate, strengthLabel, strengthScore }) {
   const [lowercase, setLowercase] = useState(true);
   const [numbers, setNumbers] = useState(true);
   const [symbols, setSymbols] = useState(true);
+  const [isOptionsExpanded, setIsOptionsExpanded] = useState(false);
 
   const handleSliderChange = (event) => {
     setCharLength(Number(event.target.value));
@@ -23,6 +24,16 @@ export default function Slider({ onGenerate, strengthLabel, strengthScore }) {
       numbers,
       symbols,
     });
+  };
+
+  // Generate a concise summary badge string (e.g. "A-Z, a-z, 0-9, !@#")
+  const getSelectedSummary = () => {
+    const list = [];
+    if (uppercase) list.push("A-Z");
+    if (lowercase) list.push("a-z");
+    if (numbers) list.push("0-9");
+    if (symbols) list.push("!@#");
+    return list.length > 0 ? list.join(" • ") : "None selected";
   };
 
   return (
@@ -42,18 +53,49 @@ export default function Slider({ onGenerate, strengthLabel, strengthScore }) {
         />
       </div>
 
-      <div className="control-group">
-        <span className="input-label">Character Attributes</span>
-        <CheckbtnContainer
-          uppercase={uppercase}
-          setUppercase={setUppercase}
-          lowercase={lowercase}
-          setLowercase={setLowercase}
-          numbers={numbers}
-          setNumbers={setNumbers}
-          symbols={symbols}
-          setSymbols={setSymbols}
-        />
+      {/* Collapsible Character Attributes Accordion */}
+      <div className="collapsible-section">
+        <button
+          type="button"
+          className={`accordion-trigger ${isOptionsExpanded ? "expanded" : ""}`}
+          onClick={() => setIsOptionsExpanded(!isOptionsExpanded)}
+          aria-expanded={isOptionsExpanded}
+        >
+          <div className="accordion-title-box">
+            <span className="accordion-label">Character Types</span>
+            <span className="accordion-summary">{getSelectedSummary()}</span>
+          </div>
+
+          <div className="accordion-indicator">
+            <span className="accordion-action-text">
+              {isOptionsExpanded ? "Hide" : "Customize"}
+            </span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              className="accordion-chevron"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </button>
+
+        <div className={`accordion-content ${isOptionsExpanded ? "open" : ""}`}>
+          <div className="accordion-inner">
+            <CheckbtnContainer
+              uppercase={uppercase}
+              setUppercase={setUppercase}
+              lowercase={lowercase}
+              setLowercase={setLowercase}
+              numbers={numbers}
+              setNumbers={setNumbers}
+              symbols={symbols}
+              setSymbols={setSymbols}
+            />
+          </div>
+        </div>
       </div>
 
       <StrengthTestBox label={strengthLabel} score={strengthScore} />
