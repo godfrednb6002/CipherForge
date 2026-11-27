@@ -1505,6 +1505,32 @@
   margin-bottom: 0.7rem;
 }
 
+.password-input-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.password-input-header .input-label {
+  margin-bottom: 0;
+}
+
+.peek-btn {
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.peek-btn:hover {
+  text-decoration: underline;
+}
+
 .input-glow-wrapper {
   position: relative;
   margin-bottom: 1.4rem;

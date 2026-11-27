@@ -43,6 +43,8 @@ export default function AuthScreen({ onAuthSuccess }) {
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
+  const [showPassword, setShowPassword] = useState(false);
+
   // Dynamic Typewriter suggestions
   const emailPlaceholder = useTypewriter([
     "alex.morgan@company.com",
@@ -59,10 +61,12 @@ export default function AuthScreen({ onAuthSuccess }) {
   ]);
 
   const passwordPlaceholder = useTypewriter([
-    "Enter master password...",
-    "Minimum 8+ characters...",
-    "Use numbers & symbols...",
-  ], 70, 30, 1600);
+    "k9#mP$2vL!xQ",
+    "Tr0ub4dor&3",
+    "Cipher#Vault99",
+    "V3ry$ecureP@ss",
+    "Minimum 8+ chars...",
+  ], 85, 45, 1500);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -187,15 +191,27 @@ export default function AuthScreen({ onAuthSuccess }) {
           </div>
 
           <div className="control-group">
-            <label className="input-label">Master Password</label>
-            <input
-              type="password"
-              className="modern-text-input"
-              placeholder={passwordPlaceholder ? `${passwordPlaceholder}|` : "••••••••••••"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+            <div className="password-input-header">
+              <label className="input-label">Master Password</label>
+              <button
+                type="button"
+                className="peek-btn"
+                onClick={() => setShowPassword(!showPassword)}
+                tabIndex="-1"
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+            <div className="password-input-wrap">
+              <input
+                type={showPassword ? "text" : "password"}
+                className="modern-text-input"
+                placeholder={passwordPlaceholder ? `${passwordPlaceholder}|` : "••••••••••••"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </div>
           </div>
 
           {mode === "signup" && (
