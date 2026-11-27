@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function Navigation({ activeTab, onSelectTab }) {
+export default function Navigation({ activeTab, onSelectTab, user }) {
   const tabs = [
     {
       id: "generator",
@@ -50,6 +50,17 @@ export default function Navigation({ activeTab, onSelectTab }) {
         </svg>
       ),
     },
+    {
+      id: "auth",
+      label: user ? user.name.split(" ")[0] : "Account",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="nav-svg">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      ),
+      isUserBadge: !!user,
+    },
   ];
 
   return (
@@ -57,7 +68,9 @@ export default function Navigation({ activeTab, onSelectTab }) {
       {tabs.map((tab) => (
         <button
           key={tab.id}
-          className={`nav-tab-btn ${activeTab === tab.id ? "active" : ""}`}
+          className={`nav-tab-btn ${activeTab === tab.id ? "active" : ""} ${
+            tab.isUserBadge ? "user-tab" : ""
+          }`}
           onClick={() => onSelectTab(tab.id)}
         >
           <span className="tab-icon-wrapper">{tab.icon}</span>

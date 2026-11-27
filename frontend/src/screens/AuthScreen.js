@@ -1,0 +1,197 @@
+import React, { useState } from "react";
+import "../App.css";
+import { LockIcon, ShieldCheckIcon } from "../Components/Icons";
+
+export default function AuthScreen({ onAuthSuccess }) {
+  const [mode, setMode] = useState("signin"); // "signin" | "signup"
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSuccessMsg("");
+
+    if (mode === "signup") {
+      if (!name.trim()) {
+        setError("Please provide your name.");
+        return;
+      }
+      if (password.length < 6) {
+        setError("Password must be at least 6 characters long.");
+        return;
+      }
+      if (password !== confirmPassword) {
+        setError("Passwords do not match.");
+        return;
+      }
+    }
+
+    setLoading(true);
+    const endpoint = mode === "signup" ? "/api/auth/register" : "/api/auth/login";
+    const payload = mode === "signup" ? { name, email, password } : { email, password };
+
+    try {
+      const response = await fetch(`http://localhost:8000${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data.detail || "Authentication failed.");
+        return;
+      }
+
+      setSuccessMsg(mode === "signup" ? "Account created successfully!" : "Signed in successfully!");
+      if (onAuthSuccess) {
+        setTimeout(() => {
+          onAuthSuccess(data);
+        }, 500);
+      }
+    } catch (err) {
+      setError("Cannot reach authentication backend on port 8000.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="screen-container">
+      <div className="screen-header">
+        <h2>{mode === "signin" ? "Account Sign In" : "Create Security Profile"}</h2>
+        <p>
+          {mode === "signin"
+            ? "Sign in to access encrypted vaults and synchronized security diagnostics."
+            : "Register your profile with end-to-end client cryptographic salting."}
+        </p>
+      </div>
+
+      <div className="glass-card auth-card">
+        <div className="auth-mode-switch">
+          <button
+            type="button"
+            className={`auth-mode-btn ${mode === "signin" ? "active" : ""}`}
+            onClick={() => {
+              setMode("signin");
+              setError("");
+              setSuccessMsg("");
+            }}
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            className={`auth-mode-btn ${mode === "signup" ? "active" : ""}`}
+            onClick={() => {
+              setMode("signup");
+              setError("");
+              setSuccessMsg("");
+            }}
+          >
+            Create Account
+          </button>
+        </div>
+
+        {error && <div className="error-banner">{error}</div>}
+        {successMsg && (
+          <div className="success-banner">
+            <ShieldCheckIcon size={16} />
+            <span>{successMsg}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="auth-form">
+          {mode === "signup" && (
+            <div className="control-group">
+              <label className="input-label">Full Name</label>
+              <input
+                type="text"
+                className="modern-text-input"
+                placeholder="Alex Morgan"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </div>
+          )}
+
+          <div className="control-group">
+            <label className="input-label">Email Address</label>
+            <input
+              type="email"
+              className="modern-text-input"
+              placeholder="alex@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="control-group">
+            <label className="input-label">Master Password</label>
+            <input
+              type="password"
+              className="modern-text-input"
+              placeholder="••••••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </div>
+
+          {mode === "signup" && (
+            <div className="control-group">
+              <label className="input-label">Confirm Master Password</label>
+              <input
+                type="password"
+                className="modern-text-input"
+                placeholder="••••••••••••"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                required
+              />
+            </div>
+          )}
+
+          <button type="submit" className="modern-primary-btn" disabled={loading}>
+            <span>{loading ? "AUTHENTICATING..." : mode === "signin" ? "SIGN IN" : "CREATE ACCOUNT"}</span>
+            <LockIcon size={16} />
+          </button>
+        </form>
+
+        <div className="auth-footer-prompt">
+          {mode === "signin" ? (
+            <p>
+              Don't have an account yet?{" "}
+              <button
+                type="button"
+                className="text-link-btn"
+                onClick={() => setMode("signup")}
+              >
+                Sign up here
+              </button>
+            </p>
+          ) : (
+            <p>
+              Already registered?{" "}
+              <button
+                type="button"
+                className="text-link-btn"
+                onClick={() => setMode("signin")}
+              >
+                Sign in
+              </button>
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

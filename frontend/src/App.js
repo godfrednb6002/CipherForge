@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./App.css";
-import Navigation from "./Components/Navigation";
+import HamburgerMenu from "./Components/HamburgerMenu";
 import { LockIcon } from "./Components/Icons";
 import BackgroundGlow from "./Components/BackgroundGlow";
 import LoadingScreen from "./Components/LoadingScreen";
@@ -9,10 +9,41 @@ import PassphraseScreen from "./screens/PassphraseScreen";
 import StrengthLabScreen from "./screens/StrengthLabScreen";
 import BreachCheckScreen from "./screens/BreachCheckScreen";
 import BulkGeneratorScreen from "./screens/BulkGeneratorScreen";
+import AuthScreen from "./screens/AuthScreen";
 
 function App() {
   const [activeTab, setActiveTab] = useState("generator");
+  const [menuOpen, setMenuOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(null);
+
+  // Restore session from localStorage if present
+  useEffect(() => {
+    const savedToken = localStorage.getItem("cipherforge_token");
+    const savedUser = localStorage.getItem("cipherforge_user");
+    if (savedToken && savedUser) {
+      try {
+        setUser(JSON.parse(savedUser));
+      } catch (err) {
+        localStorage.removeItem("cipherforge_token");
+        localStorage.removeItem("cipherforge_user");
+      }
+    }
+  }, []);
+
+  const handleAuthSuccess = ({ user: newUser, token: newToken }) => {
+    setUser(newUser);
+    localStorage.setItem("cipherforge_token", newToken);
+    localStorage.setItem("cipherforge_user", JSON.stringify(newUser));
+    setActiveTab("generator");
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    localStorage.removeItem("cipherforge_token");
+    localStorage.removeItem("cipherforge_user");
+    setActiveTab("auth");
+  };
 
   const renderActiveScreen = () => {
     switch (activeTab) {
@@ -26,6 +57,32 @@ function App() {
         return <BreachCheckScreen />;
       case "bulk":
         return <BulkGeneratorScreen />;
+      case "auth":
+        if (user) {
+          return (
+            <div className="screen-container">
+              <div className="screen-header">
+                <h2>User Profile</h2>
+                <p>Authenticated security session with encrypted local tokens.</p>
+              </div>
+              <div className="glass-card user-profile-card">
+                <div className="profile-avatar">
+                  <span>{user.name.charAt(0).toUpperCase()}</span>
+                </div>
+                <h3>{user.name}</h3>
+                <p className="profile-email">{user.email}</p>
+                <div className="profile-badge">
+                  <span className="profile-dot"></span>
+                  Active Secure Session
+                </div>
+                <button type="button" className="ghost-btn mt-3" onClick={handleLogout}>
+                  Sign Out
+                </button>
+              </div>
+            </div>
+          );
+        }
+        return <AuthScreen onAuthSuccess={handleAuthSuccess} />;
       default:
         return <GeneratorScreen />;
     }
@@ -35,20 +92,37 @@ function App() {
     <div className="app-shell">
       {loading && <LoadingScreen onFinish={() => setLoading(false)} />}
       <BackgroundGlow />
-      <header className="brand-header">
-        <div className="brand-badge">
-          <span className="brand-pulse"></span>
-          <span>v2.0 Cryptographic Engine</span>
-        </div>
-        <h1 className="brand-title">
-          Cipher<span className="gradient-text">Forge</span>
-        </h1>
-        <p className="brand-subtitle">
-          Next-generation credential generation, entropy testing, and zero-knowledge breach diagnostics.
-        </p>
-      </header>
 
-      <Navigation activeTab={activeTab} onSelectTab={setActiveTab} />
+      {/* Top Navigation Bar with Hamburger on Top Right */}
+      <header className="top-navigation-bar">
+        <div className="brand-pill" onClick={() => setActiveTab("generator")}>
+          <img
+            src="/CipherForgeLogoWhiteOutline.png"
+            alt="CipherForge Logo"
+            className="brand-logo-img"
+          />
+          <span className="brand-pill-title">
+            Cipher<span className="gradient-text">Forge</span>
+          </span>
+        </div>
+
+        <div className="top-nav-right">
+          {user && (
+            <div className="user-session-indicator" onClick={() => setActiveTab("auth")}>
+              <span className="user-avatar-tiny">{user.name.charAt(0).toUpperCase()}</span>
+              <span className="user-name-tiny">{user.name.split(" ")[0]}</span>
+            </div>
+          )}
+
+          <HamburgerMenu
+            isOpen={menuOpen}
+            onToggle={() => setMenuOpen(!menuOpen)}
+            activeTab={activeTab}
+            onSelectTab={setActiveTab}
+            user={user}
+          />
+        </div>
+      </header>
 
       <main className="content-container">{renderActiveScreen()}</main>
 

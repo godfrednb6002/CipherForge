@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import "../App.css";
-import { LockIcon } from "./Icons";
 
 export default function LoadingScreen({ onFinish }) {
   const [progress, setProgress] = useState(0);
@@ -47,7 +46,11 @@ export default function LoadingScreen({ onFinish }) {
         <div className="loader-logo-ring">
           <div className="spinning-ring"></div>
           <div className="inner-shield">
-            <LockIcon size={32} className="loader-icon" />
+            <img
+              src="/CipherForgeLogoWhiteOutline.png"
+              alt="CipherForge"
+              className="loader-logo-img"
+            />
           </div>
         </div>
 

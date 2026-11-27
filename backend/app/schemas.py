@@ -87,3 +87,27 @@ class BulkItem(BaseModel):
 
 class BulkGenerateResponse(BaseModel):
     passwords: List[BulkItem]
+
+
+# --- Auth Schemas ---
+class UserOut(BaseModel):
+    id: str
+    name: str
+    email: str
+
+
+class RegisterRequest(BaseModel):
+    name: str = Field(min_length=2, max_length=50)
+    email: str = Field(min_length=5, max_length=100)
+    password: str = Field(min_length=6, max_length=128)
+
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+class AuthResponse(BaseModel):
+    user: UserOut
+    token: str
+

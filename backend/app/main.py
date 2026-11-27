@@ -13,11 +13,16 @@ from .schemas import (
     BulkGenerateRequest,
     BulkGenerateResponse,
     BulkItem,
+    RegisterRequest,
+    LoginRequest,
+    AuthResponse,
+    UserOut,
 )
 from .services.generator import generate_password
 from .services.strength import rate_password, analyze_password_strength
 from .services.passphrase import generate_passphrase
 from .services.breach import check_pwned_password
+from .services.auth import register_user, authenticate_user, get_current_user
 
 app = FastAPI(title="Password Generator & Security Suite API")
 
@@ -82,3 +87,31 @@ def bulk_generate(req: BulkGenerateRequest):
         score, label = rate_password(pw)
         passwords.append(BulkItem(password=pw, score=score, label=label))
     return BulkGenerateResponse(passwords=passwords)
+
+
+# --- 6. Auth Endpoints ---
+@app.post("/api/auth/register", response_model=AuthResponse)
+def auth_register(req: RegisterRequest):
+    try:
+        result = register_user(req.name, req.email, req.password)
+        return AuthResponse(**result)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.post("/api/auth/login", response_model=AuthResponse)
+def auth_login(req: LoginRequest):
+    try:
+        result = authenticate_user(req.email, req.password)
+        return AuthResponse(**result)
+    except ValueError as e:
+        raise HTTPException(status_code=401, detail=str(e))
+
+
+@app.get("/api/auth/me", response_model=UserOut)
+def auth_me(token: str):
+    user = get_current_user(token)
+    if not user:
+        raise HTTPException(status_code=401, detail="Session expired or invalid token")
+    return UserOut(**user)
+
