@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import "../App.css";
+import { SunIcon, MoonIcon } from "./Icons";
 
 export default function HamburgerMenu({
   isOpen,
@@ -7,6 +8,8 @@ export default function HamburgerMenu({
   activeTab,
   onSelectTab,
   user,
+  themeMode,
+  onToggleTheme,
 }) {
   const menuItems = [
     {
@@ -164,6 +167,23 @@ export default function HamburgerMenu({
           ) : (
             <span className="drawer-guest-text">Guest Mode (Local Only)</span>
           )}
+
+          {/* Theme Mode Toggle inside Drawer */}
+          <button
+            type="button"
+            className="drawer-theme-toggle-btn"
+            onClick={onToggleTheme}
+            aria-label="Toggle Color Theme"
+            title={`Switch to ${themeMode === "dark" ? "Light" : "Dark"} Mode`}
+          >
+            <div className="drawer-theme-toggle-left">
+              {themeMode === "dark" ? <SunIcon size={18} /> : <MoonIcon size={18} />}
+              <span className="drawer-theme-toggle-label">
+                {themeMode === "dark" ? "Light Mode" : "Dark Mode"}
+              </span>
+            </div>
+            <span className="drawer-theme-pill">{themeMode === "dark" ? "Switch" : "Switch"}</span>
+          </button>
         </div>
       </aside>
     </>

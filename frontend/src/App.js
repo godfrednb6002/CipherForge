@@ -119,17 +119,6 @@ function App() {
         </div>
 
         <div className="top-nav-right">
-          {/* Light / Dark Mode Toggle */}
-          <button
-            type="button"
-            className="theme-mode-toggle-btn"
-            onClick={toggleTheme}
-            aria-label="Toggle Color Theme"
-            title={`Switch to ${themeMode === "dark" ? "Light" : "Dark"} Mode`}
-          >
-            {themeMode === "dark" ? <SunIcon size={18} /> : <MoonIcon size={18} />}
-          </button>
-
           {user && (
             <div className="user-session-indicator" onClick={() => setActiveTab("auth")}>
               <span className="user-avatar-tiny">{user.name.charAt(0).toUpperCase()}</span>
@@ -144,6 +133,7 @@ function App() {
             onSelectTab={setActiveTab}
             user={user}
             themeMode={themeMode}
+            onToggleTheme={toggleTheme}
           />
         </div>
       </header>
