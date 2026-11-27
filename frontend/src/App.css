@@ -713,8 +713,27 @@
 
 .mode-light .cyber-grid-overlay {
   background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+}
+
+/* Adjust Ambient Orbs Opacity for Light Background */
+.theme-generator.mode-light ~ .bg-glow-container .glow-orb,
+.mode-light .glow-orb,
+body.mode-light .glow-orb {
+  opacity: 0.28;
+  filter: blur(100px);
+}
+
+/* Light Mode Footer Text Contrast */
+.mode-light .app-footer,
+body.mode-light .app-footer {
+  color: #64748b;
+}
+
+.mode-light .footer-icon,
+body.mode-light .footer-icon {
+  stroke: #64748b;
 }
 
 /* Theme Mode Toggle Button */

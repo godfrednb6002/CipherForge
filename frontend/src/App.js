@@ -18,12 +18,12 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
 
-  // Restore session & theme from localStorage
+  // Restore session & theme from localStorage and apply to document.body
   useEffect(() => {
-    const savedTheme = localStorage.getItem("cipherforge_theme");
-    if (savedTheme) {
-      setThemeMode(savedTheme);
-    }
+    const savedTheme = localStorage.getItem("cipherforge_theme") || "dark";
+    setThemeMode(savedTheme);
+    document.body.className = `mode-${savedTheme}`;
+
     const savedToken = localStorage.getItem("cipherforge_token");
     const savedUser = localStorage.getItem("cipherforge_user");
     if (savedToken && savedUser) {
@@ -40,6 +40,7 @@ function App() {
     const next = themeMode === "dark" ? "light" : "dark";
     setThemeMode(next);
     localStorage.setItem("cipherforge_theme", next);
+    document.body.className = `mode-${next}`;
   };
 
   const handleAuthSuccess = ({ user: newUser, token: newToken }) => {
