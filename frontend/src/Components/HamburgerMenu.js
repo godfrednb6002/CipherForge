@@ -1,19 +1,34 @@
 import React, { useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import "../App.css";
 import { SunIcon, MoonIcon } from "./Icons";
 
 export default function HamburgerMenu({
   isOpen,
   onToggle,
-  activeTab,
-  onSelectTab,
   user,
   themeMode,
   onToggleTheme,
 }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const menuItems = [
     {
+      id: "auth",
+      path: "/auth",
+      label: user ? user.name : "Sign In / Register",
+      desc: user ? "Manage secure profile & session" : "Access encrypted features",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="drawer-svg">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      ),
+    },
+    {
       id: "generator",
+      path: "/generator",
       label: "Password Generator",
       desc: "Custom random keys & entropy controls",
       icon: (
@@ -24,6 +39,7 @@ export default function HamburgerMenu({
     },
     {
       id: "passphrase",
+      path: "/passphrase",
       label: "Memorable Passphrase",
       desc: "Diceware-style readable phrases",
       icon: (
@@ -34,6 +50,7 @@ export default function HamburgerMenu({
     },
     {
       id: "strength",
+      path: "/strength",
       label: "Strength & Entropy Lab",
       desc: "Brute-force crack time audit",
       icon: (
@@ -44,6 +61,7 @@ export default function HamburgerMenu({
     },
     {
       id: "breach",
+      path: "/breach",
       label: "Breach Scanner",
       desc: "Zero-knowledge k-anonymity lookup",
       icon: (
@@ -56,23 +74,13 @@ export default function HamburgerMenu({
     },
     {
       id: "bulk",
+      path: "/bulk",
       label: "Bulk Export",
       desc: "Batch generate & CSV download",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="drawer-svg">
           <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
           <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
-        </svg>
-      ),
-    },
-    {
-      id: "auth",
-      label: user ? user.name : "Sign In / Register",
-      desc: user ? "Manage secure profile & session" : "Access encrypted features",
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="drawer-svg">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
         </svg>
       ),
     },
@@ -116,7 +124,7 @@ export default function HamburgerMenu({
         <div className="drawer-header">
           <div className="drawer-brand">
             <img
-              src="/CipherForgeLogoWhiteOutlineCrop.png"
+              src={themeMode === "light" ? "/CipherForgeLogoBlackOutlineCrop.png" : "/CipherForgeLogoWhiteOutlineCrop.png"}
               alt="CipherForge"
               className="drawer-logo-img"
             />
@@ -136,23 +144,26 @@ export default function HamburgerMenu({
         </div>
 
         <nav className="drawer-nav-list">
-          {menuItems.map((item) => (
-            <button
-              key={item.id}
-              className={`drawer-nav-item ${activeTab === item.id ? "active" : ""}`}
-              onClick={() => {
-                onSelectTab(item.id);
-                onToggle();
-              }}
-            >
-              <div className="drawer-icon-box">{item.icon}</div>
-              <div className="drawer-item-content">
-                <span className="drawer-item-title">{item.label}</span>
-                <span className="drawer-item-desc">{item.desc}</span>
-              </div>
-              {activeTab === item.id && <span className="drawer-active-dot"></span>}
-            </button>
-          ))}
+          {menuItems.map((item) => {
+            const isActive = location.pathname === item.path || (item.path === "/auth" && location.pathname === "/");
+            return (
+              <button
+                key={item.id}
+                className={`drawer-nav-item ${isActive ? "active" : ""}`}
+                onClick={() => {
+                  navigate(item.path);
+                  onToggle();
+                }}
+              >
+                <div className="drawer-icon-box">{item.icon}</div>
+                <div className="drawer-item-content">
+                  <span className="drawer-item-title">{item.label}</span>
+                  <span className="drawer-item-desc">{item.desc}</span>
+                </div>
+                {isActive && <span className="drawer-active-dot"></span>}
+              </button>
+            );
+          })}
         </nav>
 
         <div className="drawer-footer">
@@ -182,7 +193,7 @@ export default function HamburgerMenu({
                 {themeMode === "dark" ? "Light Mode" : "Dark Mode"}
               </span>
             </div>
-            <span className="drawer-theme-pill">{themeMode === "dark" ? "Switch" : "Switch"}</span>
+            <span className="drawer-theme-pill">Switch</span>
           </button>
         </div>
       </aside>

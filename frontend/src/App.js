@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
 import "./App.css";
 import HamburgerMenu from "./Components/HamburgerMenu";
-import { LockIcon, SunIcon, MoonIcon } from "./Components/Icons";
+import { LockIcon } from "./Components/Icons";
 import BackgroundGlow from "./Components/BackgroundGlow";
 import LoadingScreen from "./Components/LoadingScreen";
 import GeneratorScreen from "./screens/GeneratorScreen";
@@ -11,12 +12,23 @@ import BreachCheckScreen from "./screens/BreachCheckScreen";
 import BulkGeneratorScreen from "./screens/BulkGeneratorScreen";
 import AuthScreen from "./screens/AuthScreen";
 
-function App() {
-  const [activeTab, setActiveTab] = useState("auth");
+function AppContent() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [themeMode, setThemeMode] = useState("dark"); // "dark" | "light"
   const [menuOpen, setMenuOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
+
+  // Derive active tab from URL path
+  const getActiveTab = () => {
+    const path = location.pathname.replace("/", "");
+    if (!path || path === "auth") return "auth";
+    return path;
+  };
+
+  const activeTab = getActiveTab();
 
   // Restore session & theme from localStorage and apply to document.body
   useEffect(() => {
@@ -47,57 +59,14 @@ function App() {
     setUser(newUser);
     localStorage.setItem("cipherforge_token", newToken);
     localStorage.setItem("cipherforge_user", JSON.stringify(newUser));
-    setActiveTab("generator");
+    navigate("/generator");
   };
 
   const handleLogout = () => {
     setUser(null);
     localStorage.removeItem("cipherforge_token");
     localStorage.removeItem("cipherforge_user");
-    setActiveTab("auth");
-  };
-
-  const renderActiveScreen = () => {
-    switch (activeTab) {
-      case "generator":
-        return <GeneratorScreen />;
-      case "passphrase":
-        return <PassphraseScreen />;
-      case "strength":
-        return <StrengthLabScreen />;
-      case "breach":
-        return <BreachCheckScreen />;
-      case "bulk":
-        return <BulkGeneratorScreen />;
-      case "auth":
-        if (user) {
-          return (
-            <div className="screen-container">
-              <div className="screen-header">
-                <h2>User Profile</h2>
-                <p>Authenticated security session with encrypted local tokens.</p>
-              </div>
-              <div className="glass-card user-profile-card">
-                <div className="profile-avatar">
-                  <span>{user.name.charAt(0).toUpperCase()}</span>
-                </div>
-                <h3>{user.name}</h3>
-                <p className="profile-email">{user.email}</p>
-                <div className="profile-badge">
-                  <span className="profile-dot"></span>
-                  Active Secure Session
-                </div>
-                <button type="button" className="ghost-btn mt-3" onClick={handleLogout}>
-                  Sign Out
-                </button>
-              </div>
-            </div>
-          );
-        }
-        return <AuthScreen onAuthSuccess={handleAuthSuccess} />;
-      default:
-        return <GeneratorScreen />;
-    }
+    navigate("/auth");
   };
 
   return (
@@ -107,7 +76,7 @@ function App() {
 
       {/* Top Navigation Bar with Hamburger on Top Right */}
       <header className="top-navigation-bar">
-        <div className="brand-pill" onClick={() => setActiveTab("generator")}>
+        <div className="brand-pill" onClick={() => navigate("/generator")}>
           <img
             src={themeMode === "light" ? "/CipherForgeLogoBlackOutlineCrop.png" : "/CipherForgeLogoWhiteOutlineCrop.png"}
             alt="CipherForge Logo"
@@ -120,7 +89,7 @@ function App() {
 
         <div className="top-nav-right">
           {user && (
-            <div className="user-session-indicator" onClick={() => setActiveTab("auth")}>
+            <div className="user-session-indicator" onClick={() => navigate("/auth")}>
               <span className="user-avatar-tiny">{user.name.charAt(0).toUpperCase()}</span>
               <span className="user-name-tiny">{user.name.split(" ")[0]}</span>
             </div>
@@ -129,8 +98,6 @@ function App() {
           <HamburgerMenu
             isOpen={menuOpen}
             onToggle={() => setMenuOpen(!menuOpen)}
-            activeTab={activeTab}
-            onSelectTab={setActiveTab}
             user={user}
             themeMode={themeMode}
             onToggleTheme={toggleTheme}
@@ -138,7 +105,46 @@ function App() {
         </div>
       </header>
 
-      <main className="content-container">{renderActiveScreen()}</main>
+      <main className="content-container">
+        <Routes>
+          <Route path="/" element={<Navigate to="/auth" replace />} />
+          <Route
+            path="/auth"
+            element={
+              user ? (
+                <div className="screen-container">
+                  <div className="screen-header">
+                    <h2>User Profile</h2>
+                    <p>Authenticated security session with encrypted local tokens.</p>
+                  </div>
+                  <div className="glass-card user-profile-card">
+                    <div className="profile-avatar">
+                      <span>{user.name.charAt(0).toUpperCase()}</span>
+                    </div>
+                    <h3>{user.name}</h3>
+                    <p className="profile-email">{user.email}</p>
+                    <div className="profile-badge">
+                      <span className="profile-dot"></span>
+                      Active Secure Session
+                    </div>
+                    <button type="button" className="ghost-btn mt-3" onClick={handleLogout}>
+                      Sign Out
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <AuthScreen onAuthSuccess={handleAuthSuccess} />
+              )
+            }
+          />
+          <Route path="/generator" element={<GeneratorScreen />} />
+          <Route path="/passphrase" element={<PassphraseScreen />} />
+          <Route path="/strength" element={<StrengthLabScreen />} />
+          <Route path="/breach" element={<BreachCheckScreen />} />
+          <Route path="/bulk" element={<BulkGeneratorScreen />} />
+          <Route path="*" element={<Navigate to="/auth" replace />} />
+        </Routes>
+      </main>
 
       <footer className="app-footer">
         <span className="footer-content">
@@ -150,4 +156,10 @@ function App() {
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  );
+}
