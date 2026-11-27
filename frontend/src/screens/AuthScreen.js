@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "../App.css";
-import { LockIcon, ShieldCheckIcon } from "../Components/Icons";
+import { LockIcon, ShieldCheckIcon, EyeIcon, EyeOffIcon } from "../Components/Icons";
 
 // Hook to type out and delete dynamic placeholders
 function useTypewriter(words, typingSpeed = 80, deletingSpeed = 40, pause = 1400) {
@@ -194,26 +194,26 @@ export default function AuthScreen({ onAuthSuccess }) {
           </div>
 
           <div className="control-group">
-            <div className="password-input-header">
-              <label className="input-label">Master Password</label>
-              <button
-                type="button"
-                className="peek-btn"
-                onClick={() => setShowPassword(!showPassword)}
-                tabIndex="-1"
-              >
-                {showPassword ? "Hide" : "Show"}
-              </button>
-            </div>
+            <label className="input-label">Master Password</label>
             <div className="password-input-wrap">
               <input
                 type={showPassword ? "text" : "password"}
-                className="modern-text-input"
+                className="modern-text-input pr-icon"
                 placeholder={passwordPlaceholder || "••••••••••••"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
               />
+              <button
+                type="button"
+                className="eye-toggle-btn"
+                onClick={() => setShowPassword(!showPassword)}
+                tabIndex="-1"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                title={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
+              </button>
             </div>
           </div>
 
