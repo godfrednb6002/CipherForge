@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./App.css";
 import HamburgerMenu from "./Components/HamburgerMenu";
-import { LockIcon } from "./Components/Icons";
+import { LockIcon, SunIcon, MoonIcon } from "./Components/Icons";
 import BackgroundGlow from "./Components/BackgroundGlow";
 import LoadingScreen from "./Components/LoadingScreen";
 import GeneratorScreen from "./screens/GeneratorScreen";
@@ -13,12 +13,17 @@ import AuthScreen from "./screens/AuthScreen";
 
 function App() {
   const [activeTab, setActiveTab] = useState("auth");
+  const [themeMode, setThemeMode] = useState("dark"); // "dark" | "light"
   const [menuOpen, setMenuOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
 
-  // Restore session from localStorage if present
+  // Restore session & theme from localStorage
   useEffect(() => {
+    const savedTheme = localStorage.getItem("cipherforge_theme");
+    if (savedTheme) {
+      setThemeMode(savedTheme);
+    }
     const savedToken = localStorage.getItem("cipherforge_token");
     const savedUser = localStorage.getItem("cipherforge_user");
     if (savedToken && savedUser) {
@@ -30,6 +35,12 @@ function App() {
       }
     }
   }, []);
+
+  const toggleTheme = () => {
+    const next = themeMode === "dark" ? "light" : "dark";
+    setThemeMode(next);
+    localStorage.setItem("cipherforge_theme", next);
+  };
 
   const handleAuthSuccess = ({ user: newUser, token: newToken }) => {
     setUser(newUser);
@@ -89,7 +100,7 @@ function App() {
   };
 
   return (
-    <div className={`app-shell theme-${activeTab}`}>
+    <div className={`app-shell theme-${activeTab} mode-${themeMode}`}>
       {loading && <LoadingScreen onFinish={() => setLoading(false)} />}
       <BackgroundGlow activeTab={activeTab} />
 
@@ -97,7 +108,7 @@ function App() {
       <header className="top-navigation-bar">
         <div className="brand-pill" onClick={() => setActiveTab("generator")}>
           <img
-            src="/CipherForgeLogoWhiteOutlineCrop.png"
+            src={themeMode === "light" ? "/CipherForgeLogoBlackOutlineCrop.png" : "/CipherForgeLogoWhiteOutlineCrop.png"}
             alt="CipherForge Logo"
             className="brand-logo-img"
           />
@@ -107,6 +118,17 @@ function App() {
         </div>
 
         <div className="top-nav-right">
+          {/* Light / Dark Mode Toggle */}
+          <button
+            type="button"
+            className="theme-mode-toggle-btn"
+            onClick={toggleTheme}
+            aria-label="Toggle Color Theme"
+            title={`Switch to ${themeMode === "dark" ? "Light" : "Dark"} Mode`}
+          >
+            {themeMode === "dark" ? <SunIcon size={18} /> : <MoonIcon size={18} />}
+          </button>
+
           {user && (
             <div className="user-session-indicator" onClick={() => setActiveTab("auth")}>
               <span className="user-avatar-tiny">{user.name.charAt(0).toUpperCase()}</span>
@@ -120,6 +142,7 @@ function App() {
             activeTab={activeTab}
             onSelectTab={setActiveTab}
             user={user}
+            themeMode={themeMode}
           />
         </div>
       </header>
