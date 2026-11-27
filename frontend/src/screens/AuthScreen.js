@@ -1,6 +1,37 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../App.css";
 import { LockIcon, ShieldCheckIcon } from "../Components/Icons";
+
+// Hook to type out and delete dynamic placeholders
+function useTypewriter(words, typingSpeed = 80, deletingSpeed = 40, pause = 1400) {
+  const [index, setIndex] = useState(0);
+  const [subIndex, setSubIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (!words || words.length === 0) return;
+
+    if (subIndex === words[index].length + 1 && !isDeleting) {
+      const pauseTimer = setTimeout(() => setIsDeleting(true), pause);
+      return () => clearTimeout(pauseTimer);
+    }
+
+    if (subIndex === 0 && isDeleting) {
+      setIsDeleting(false);
+      setIndex((prev) => (prev + 1) % words.length);
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setSubIndex((prev) => prev + (isDeleting ? -1 : 1));
+    }, isDeleting ? deletingSpeed : typingSpeed);
+
+    return () => clearTimeout(timer);
+  }, [subIndex, index, isDeleting, words, typingSpeed, deletingSpeed, pause]);
+
+  const currentWord = words[index] || "";
+  return currentWord.substring(0, subIndex);
+}
 
 export default function AuthScreen({ onAuthSuccess }) {
   const [mode, setMode] = useState("signin"); // "signin" | "signup"
@@ -11,6 +42,27 @@ export default function AuthScreen({ onAuthSuccess }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+
+  // Dynamic Typewriter suggestions
+  const emailPlaceholder = useTypewriter([
+    "alex.morgan@company.com",
+    "cyber.sec@domain.org",
+    "admin.vault@cloud.io",
+    "developer@github.com",
+  ]);
+
+  const namePlaceholder = useTypewriter([
+    "Alex Morgan",
+    "Sarah Connor",
+    "Elliot Alderson",
+    "Ada Lovelace",
+  ]);
+
+  const passwordPlaceholder = useTypewriter([
+    "Enter master password...",
+    "Minimum 8+ characters...",
+    "Use numbers & symbols...",
+  ], 70, 30, 1600);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -114,7 +166,7 @@ export default function AuthScreen({ onAuthSuccess }) {
               <input
                 type="text"
                 className="modern-text-input"
-                placeholder="Alex Morgan"
+                placeholder={namePlaceholder ? `${namePlaceholder}|` : "Your full name"}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
@@ -127,7 +179,7 @@ export default function AuthScreen({ onAuthSuccess }) {
             <input
               type="email"
               className="modern-text-input"
-              placeholder="alex@example.com"
+              placeholder={emailPlaceholder ? `${emailPlaceholder}|` : "your.email@example.com"}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -139,7 +191,7 @@ export default function AuthScreen({ onAuthSuccess }) {
             <input
               type="password"
               className="modern-text-input"
-              placeholder="••••••••••••"
+              placeholder={passwordPlaceholder ? `${passwordPlaceholder}|` : "••••••••••••"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -152,7 +204,7 @@ export default function AuthScreen({ onAuthSuccess }) {
               <input
                 type="password"
                 className="modern-text-input"
-                placeholder="••••••••••••"
+                placeholder="Confirm password..."
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
