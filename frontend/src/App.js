@@ -89,9 +89,9 @@ function App() {
   };
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell theme-${activeTab}`}>
       {loading && <LoadingScreen onFinish={() => setLoading(false)} />}
-      <BackgroundGlow />
+      <BackgroundGlow activeTab={activeTab} />
 
       {/* Top Navigation Bar with Hamburger on Top Right */}
       <header className="top-navigation-bar">
