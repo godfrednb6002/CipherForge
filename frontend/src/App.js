@@ -140,7 +140,7 @@ function AppContent() {
                       <span className="profile-dot"></span>
                       Active Secure Session
                     </div>
-                    <button type="button" className="ghost-btn mt-3" onClick={handleLogout}>
+                    <button type="button" className="signout-btn mt-3" onClick={handleLogout}>
                       Sign Out
                     </button>
                   </div>

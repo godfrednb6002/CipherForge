@@ -1102,6 +1102,47 @@ body.mode-light .footer-icon {
   padding: 2.5rem 2rem;
 }
 
+/* Sign Out Button - Tomato / Red Styling */
+.signout-btn {
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: #ff6347; /* Tomato */
+  padding: 0.65rem 1.6rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.signout-btn:hover {
+  background: #ff6347;
+  color: #ffffff;
+  border-color: #ff6347;
+  box-shadow: 0 0 16px rgba(255, 99, 71, 0.45);
+  transform: translateY(-1px);
+}
+
+.signout-btn:active {
+  transform: translateY(0);
+}
+
+.mode-light .signout-btn {
+  background: rgba(255, 99, 71, 0.08);
+  border-color: rgba(255, 99, 71, 0.35);
+  color: #e11d48;
+}
+
+.mode-light .signout-btn:hover {
+  background: #ff6347;
+  color: #ffffff;
+}
+
 .profile-avatar {
   width: 72px;
   height: 72px;
