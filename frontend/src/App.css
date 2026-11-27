@@ -756,10 +756,30 @@
   border: 1px solid rgba(16, 185, 129, 0.25);
 }
 
-/* Auth Card Styles */
+/* Auth Card Styles & Smooth Height Transition */
 .auth-card {
   max-width: 440px;
   margin: 0 auto;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-field-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.25s ease-out;
+  overflow: hidden;
+}
+
+.auth-field-accordion.expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.auth-field-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .auth-mode-switch {

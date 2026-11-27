@@ -164,19 +164,22 @@ export default function AuthScreen({ onAuthSuccess }) {
         )}
 
         <form onSubmit={handleSubmit} className="auth-form">
-          {mode === "signup" && (
-            <div className="control-group">
-              <label className="input-label">Full Name</label>
-              <input
-                type="text"
-                className="modern-text-input"
-                placeholder={namePlaceholder ? `${namePlaceholder}|` : "Your full name"}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
+          {/* Animated Expandable Field: Full Name */}
+          <div className={`auth-field-accordion ${mode === "signup" ? "expanded" : "collapsed"}`}>
+            <div className="auth-field-inner">
+              <div className="control-group">
+                <label className="input-label">Full Name</label>
+                <input
+                  type="text"
+                  className="modern-text-input"
+                  placeholder={namePlaceholder ? `${namePlaceholder}|` : "Your full name"}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required={mode === "signup"}
+                />
+              </div>
             </div>
-          )}
+          </div>
 
           <div className="control-group">
             <label className="input-label">Email Address</label>
@@ -214,21 +217,24 @@ export default function AuthScreen({ onAuthSuccess }) {
             </div>
           </div>
 
-          {mode === "signup" && (
-            <div className="control-group">
-              <label className="input-label">Confirm Master Password</label>
-              <input
-                type="password"
-                className="modern-text-input"
-                placeholder="Confirm password..."
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-              />
+          {/* Animated Expandable Field: Confirm Master Password */}
+          <div className={`auth-field-accordion ${mode === "signup" ? "expanded" : "collapsed"}`}>
+            <div className="auth-field-inner">
+              <div className="control-group">
+                <label className="input-label">Confirm Master Password</label>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  className="modern-text-input"
+                  placeholder="Confirm password..."
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  required={mode === "signup"}
+                />
+              </div>
             </div>
-          )}
+          </div>
 
-          <button type="submit" className="modern-primary-btn" disabled={loading}>
+          <button type="submit" className="modern-primary-btn mt-2" disabled={loading}>
             <span>{loading ? "AUTHENTICATING..." : mode === "signin" ? "SIGN IN" : "CREATE ACCOUNT"}</span>
             <LockIcon size={16} />
           </button>
