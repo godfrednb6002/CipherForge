@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
 import "./App.css";
 import HamburgerMenu from "./Components/HamburgerMenu";
-import { LockIcon } from "./Components/Icons";
+import { LockIcon, SunIcon, MoonIcon } from "./Components/Icons";
 import BackgroundGlow from "./Components/BackgroundGlow";
 import LoadingScreen from "./Components/LoadingScreen";
 import GeneratorScreen from "./screens/GeneratorScreen";
@@ -95,13 +95,26 @@ function AppContent() {
             </div>
           )}
 
-          <HamburgerMenu
-            isOpen={menuOpen}
-            onToggle={() => setMenuOpen(!menuOpen)}
-            user={user}
-            themeMode={themeMode}
-            onToggleTheme={toggleTheme}
-          />
+          {/* Show Theme Toggle icon on Auth screen; show Hamburger Menu on all other screens */}
+          {activeTab === "auth" ? (
+            <button
+              type="button"
+              className="theme-mode-toggle-btn"
+              onClick={toggleTheme}
+              aria-label="Toggle Color Theme"
+              title={`Switch to ${themeMode === "dark" ? "Light" : "Dark"} Mode`}
+            >
+              {themeMode === "dark" ? <SunIcon size={18} /> : <MoonIcon size={18} />}
+            </button>
+          ) : (
+            <HamburgerMenu
+              isOpen={menuOpen}
+              onToggle={() => setMenuOpen(!menuOpen)}
+              user={user}
+              themeMode={themeMode}
+              onToggleTheme={toggleTheme}
+            />
+          )}
         </div>
       </header>
 
