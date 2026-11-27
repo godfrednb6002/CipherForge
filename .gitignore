@@ -1,9 +1,28 @@
+# Dependencies
 node_modules/
+backend/venv/
+venv/
+.venv/
+
+# Builds
 build/
+dist/
 coverage/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environments
 .env
 .env.local
+.env.*.local
+
+# OS / Logs
 .DS_Store
+Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

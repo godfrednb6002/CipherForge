@@ -1,17 +1,38 @@
 import React from "react";
-// import Copy from "../Images/copy.svg";
 
-export default function PasswordBox() {
+export default function PasswordBox({ password, onCopy, copied }) {
   return (
-    <div className="bg pass">
-      <div className="genPassword">PTx!f5DaFX</div>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 448 512"
-        className="copy-image"
+    <div className="password-display-card">
+      <div className="password-content">
+        <span className={`password-text ${!password ? "placeholder" : ""}`}>
+          {password || "Click Generate below"}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        className={`copy-btn ${copied ? "copied" : ""}`}
+        onClick={onCopy}
+        title="Copy to clipboard"
+        disabled={!password}
       >
-        <path d="M208 0L332.1 0c12.7 0 24.9 5.1 33.9 14.1l67.9 67.9c9 9 14.1 21.2 14.1 33.9L448 336c0 26.5-21.5 48-48 48l-192 0c-26.5 0-48-21.5-48-48l0-288c0-26.5 21.5-48 48-48zM48 128l80 0 0 64-64 0 0 256 192 0 0-32 64 0 0 48c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 176c0-26.5 21.5-48 48-48z" />
-      </svg>
+        {copied ? (
+          <>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="btn-icon">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Copied!</span>
+          </>
+        ) : (
+          <>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="btn-icon">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy</span>
+          </>
+        )}
+      </button>
     </div>
   );
 }

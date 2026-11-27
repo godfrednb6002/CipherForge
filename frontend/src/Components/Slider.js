@@ -1,37 +1,63 @@
 import React, { useState } from "react";
-import "../App.css";
 import CheckbtnContainer from "./CheckContainer";
 import GenButn from "./GenButn";
 import StrengthTestBox from "./StrengthTestBox";
 
-export default function Slider() {
-  const [charLength, setCharLength] = useState(0); // Initialize state for character length
+export default function Slider({ onGenerate, strengthLabel, strengthScore }) {
+  const [charLength, setCharLength] = useState(16);
+  const [uppercase, setUppercase] = useState(true);
+  const [lowercase, setLowercase] = useState(true);
+  const [numbers, setNumbers] = useState(true);
+  const [symbols, setSymbols] = useState(true);
 
   const handleSliderChange = (event) => {
-    setCharLength(event.target.value); // Update state when slider value changes
+    setCharLength(Number(event.target.value));
+  };
+
+  const handleSubmit = (e) => {
+    if (e) e.preventDefault();
+    onGenerate({
+      length: charLength,
+      uppercase,
+      lowercase,
+      numbers,
+      symbols,
+    });
   };
 
   return (
-    <div className="bg">
-      <div className="text-area">
-        <div className="charLen">
-          <p>Character length</p>
+    <form className="glass-card" onSubmit={handleSubmit}>
+      <div className="control-group">
+        <div className="slider-header">
+          <span className="slider-title">Password Length</span>
+          <span className="slider-badge">{charLength} chars</span>
         </div>
-        <div className="charNumber">
-          {charLength} {/* Display the current character length */}
-        </div>
+        <input
+          type="range"
+          className="modern-range"
+          value={charLength}
+          min="4"
+          max="32"
+          onChange={handleSliderChange}
+        />
       </div>
-      <input
-        type="range"
-        className="sliderElement"
-        value={charLength}
-        min="1"
-        max="100"
-        onChange={handleSliderChange} // Attach event handler
-      ></input>
-      <CheckbtnContainer />
-      <StrengthTestBox />
-      <GenButn />
-    </div>
+
+      <div className="control-group">
+        <span className="input-label">Character Attributes</span>
+        <CheckbtnContainer
+          uppercase={uppercase}
+          setUppercase={setUppercase}
+          lowercase={lowercase}
+          setLowercase={setLowercase}
+          numbers={numbers}
+          setNumbers={setNumbers}
+          symbols={symbols}
+          setSymbols={setSymbols}
+        />
+      </div>
+
+      <StrengthTestBox label={strengthLabel} score={strengthScore} />
+      <GenButn label="Generate Password" />
+    </form>
   );
 }
